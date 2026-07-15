@@ -1,0 +1,81 @@
+:root {
+  /* Colors */
+  --pos-bg: #0f111a;
+  --pos-panel-bg: rgba(255, 255, 255, 0.03);
+  --pos-panel-border: rgba(255, 255, 255, 0.08);
+  --pos-text-main: #e2e8f0;
+  --pos-text-muted: #94a3b8;
+  --pos-accent: #6366f1; /* Indigo */
+  --pos-accent-hover: #4f46e5;
+  --pos-accent-glow: rgba(99, 102, 241, 0.5);
+  --pos-danger: #ef4444;
+  --pos-danger-hover: #dc2626;
+  --pos-success: #10b981;
+}
+
+/* Base App Wrapper for POS */
+.pos-app {
+  background-color: var(--pos-bg);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+  color: var(--pos-text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  background: var(--pos-panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--pos-panel-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Scrollbar */
+.pos-app ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.pos-app ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pos-app ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.pos-app ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Typography */
+.pos-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a5b4fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop {
+  animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
